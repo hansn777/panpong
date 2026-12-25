@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>팬퐁</title>
+<meta name="description" content="통통 튕겨 쏙! 고양이 셰프와 함께하는 트릭샷 게임. 다섯 가게 25단계, 몇 번 만에 넣을 수 있나요?">
+<meta property="og:type" content="website"><meta property="og:site_name" content="팬퐁"><meta property="og:title" content="팬퐁 - 트릭샷 맛집 거리"><meta property="og:description" content="통통 튕겨 쏙! 고양이 셰프와 함께하는 트릭샷 게임. 다섯 가게 25단계, 몇 번 만에 넣을 수 있나요?"><meta property="og:url" content="https://hansn777.github.io/panpong/"><meta property="og:image" content="https://hansn777.github.io/panpong/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="팬퐁 간판과 요리사 고양이, 프라이팬 위로 튀는 공"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d63f58"><meta name="apple-mobile-web-app-title" content="팬퐁">
 <meta name="claude:search" content="팬퐁: 탁구공을 던져 프라이팬을 차례로 튕긴 뒤 그릇이나 컵에 넣는 3D 물리 게임. 디저트 가게에서 각도와 방향을 맞추고 버튼을 누른 시간만큼 세게 던진다. 25단계, 젤리 팬과 움직이는 팬, 꾸미기, 도전 과제. Pan pong trickshot game, ping pong ball bounce puzzle and timing.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
@@ -391,12 +394,13 @@ if(!can(sv.last))sv.last=front();
 let scr='home',from='home',paused=false,tab='hat',packNow=0;
 const cover=()=>['stages','settings','chal'].includes(scr);
 const ARW='<svg width="24" height="24" viewBox="0 0 24 24" fill="#d63f58" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/></svg>';
-function show(n){if(n==='acct')setTimeout(()=>NET?.draw());scr=n;for(const e of document.querySelectorAll('.scr'))if(e.id!=='ask')e.hidden=e.id!==n;$('ask').hidden=true;document.body.dataset.scr=n;
+const needIn=n=>!!self.CLOUD&&!NET?.on()&&!['home','acct','settings'].includes(n);
+function show(n){if(needIn(n)){from='home';n='acct'}if(n==='acct')setTimeout(()=>NET?.draw());scr=n;for(const e of document.querySelectorAll('.scr'))if(e.id!=='ask')e.hidden=e.id!==n;$('ask').hidden=true;document.body.dataset.scr=n;
   const el=$(n);if(el)el.scrollTop=0;({home:drawHome,stages:drawStages,settings:drawSet,chal:drawChal,dress:drawDress,pause:drawPause}[n]||(()=>{}))();
   if(n==='home'||n==='dress'||n==='pack')toHome();music();guide();wake()}
 function toHome(){if(mode!=='home'||packNow&&scr!=='pack'){if(scr!=='pack')packNow=0;mode='home';fly=null;last=null;tip=null;sulk=0;mood=null;$('win').hidden=true;$('card').hidden=true;goText();if(ready){build();near=false}}homeCam(true)}
-function play1(i){if(!can(i))i=front();sv.last=i;save();show('play');paused=false;pick(i)}
-function drawHome(){$('who').textContent=NET?.on()?'내 계정':'로그인';const n=total();$('start').innerHTML=`게임 시작<span>${(can(sv.last)?sv.last:front())+1}단계</span>`;$('nosave').hidden=canSave;
+function play1(i){if(needIn('play'))return show('acct');if(!can(i))i=front();sv.last=i;save();show('play');paused=false;pick(i)}
+function drawHome(){$('who').textContent=NET?.on()?'내 계정':'로그인';$('who').hidden=!NET?.on();const n=total();$('start').innerHTML=needIn('play')?'로그인하고 시작':`게임 시작<span>${(can(sv.last)?sv.last:front())+1}단계</span>`;$('nosave').hidden=canSave;
   const b=document.querySelector('[data-go=dress]');b.classList.toggle('new',[...HATS,...BALLS].some(x=>x[1]&&x[1]<=n&&!sv.seen[x[0]]))}
 $('start').onclick=()=>play1(sv.last);
 $('menu').onclick=e=>{const b=e.target.closest('[data-go]');if(b){from='home';show(b.dataset.go)}};
@@ -1512,15 +1516,15 @@ NET=(()=>{
    config.js에 주소와 공개 키가 있을 때만 켜진다. 기록은 언제나 이 폰에 먼저 저장하고, 로그인하면 계정에도 올린다 */
 const CLOUD=self.CLOUD&&self.CLOUD.url&&self.CLOUD.key?self.CLOUD:null,AK='panpong-auth',OK='panpong-owner';
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let me=CLOUD?LS.get(AK):null,sync='',pushT=0,acTab='in',acErr='',busyAc=false,renew=null;
+let me=CLOUD?LS.get(AK):null,sync='',pushT=0,acTab=LS.get('panpong-been')?'in':'up',acErr='',busyAc=false,renew=null;
 const ERR={invalid_credentials:'이메일이나 비밀번호가 맞지 않아요',user_already_exists:'이미 가입한 이메일이에요. 로그인해 주세요',email_exists:'이미 가입한 이메일이에요. 로그인해 주세요',weak_password:'비밀번호를 더 어렵게 만들어 주세요',email_address_invalid:'이메일 주소를 다시 확인해 주세요',validation_failed:'이메일 주소를 다시 확인해 주세요',over_request_rate_limit:'잠시 뒤에 다시 해 주세요',over_email_send_rate_limit:'잠시 뒤에 다시 해 주세요',signup_disabled:'지금은 가입을 받지 않아요',email_not_confirmed:'메일함에서 가입 확인을 먼저 눌러 주세요',net:'인터넷 연결을 확인해 주세요'};
 async function call(path,{method='POST',body,token,head={}}={}){let r;try{r=await fetch(CLOUD.url+path,{method,headers:{apikey:CLOUD.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...head},body:body===undefined?undefined:JSON.stringify(body)})}catch{throw{code:'net'}}
   const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}if(!r.ok)throw{code:j?.error_code||j?.code||String(r.status),status:r.status};return j}
-const keep=j=>{me={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email};LS.set(AK,me)};
+const keep=j=>{me={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email};LS.set(AK,me);LS.set('panpong-been',1)};
 // 열쇠가 곧 만료되면 새로 받는다. 여러 곳에서 불러도 한 번만
 async function token(){if(!me)throw{code:'out'};if(Date.now()<me.exp-60000)return me.at;
   renew??=call('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:me.rt}}).then(keep).finally(()=>renew=null);
-  try{await renew}catch(e){if(e.status>=400&&e.status<500&&e.status!==429){me=null;LS.set(AK,null);sync='다시 로그인해 주세요';drawAc()}throw e}return me.at}
+  try{await renew}catch(e){if(e.status>=400&&e.status<500&&e.status!==429){me=null;LS.set(AK,null);acTab='in';acErr='다시 로그인해 주세요';drawAc();if(scr==='home')drawHome()}throw e}return me.at}
 const pack=()=>({v:2,r:sv.r,s:sv.s,m:sv.m,a:sv.a,last:sv.last,hat:sv.hat,ball:sv.ball,ch:sv.ch,cat:sv.cat,g:sv.g,done:sv.done,seen:sv.seen});
 // 두 기록을 합친다. 별은 많은 쪽, 횟수는 적은 쪽을 남겨서 어느 쪽도 잃지 않는다
 function blend(raw){const c=clean(raw);if(!c)return;for(const i in c.s){sv.s[i]=Math.max(sv.s[i]||0,c.s[i]);sv.m[i]=Math.min(sv.m[i]||9999,c.m[i]||9999);sv.a[i]??=c.a[i];if(!sv.a[i])delete sv.a[i]}
@@ -1538,7 +1542,7 @@ async function enter(){const f=$('acf');if(busyAc||!f)return;const email=f.email
   try{const j=await call(acTab==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{body:{email,password}});
     if(!j.access_token){acErr='메일함에서 가입 확인을 누른 뒤 로그인해 주세요';acTab='in'}else{keep(j);sync='기록을 맞추는 중이에요';drawAc();try{await pull();toast('★',acTab==='up'?'가입했어요':'로그인했어요','다른 폰에서도 이어 할 수 있어요')}catch{sync='기록을 아직 못 맞췄어요. 잠시 뒤 다시 할게요'}}
   }catch(e){acErr=ERR[e.code]||'잘 안 됐어요. 잠시 뒤에 다시 해 주세요'}
-  busyAc=false;if(scr==='acct')drawAc(email)}
+  busyAc=false;if(scr==='acct'){if(me)show('home');else drawAc(email)}}
 async function leave(){try{await push()}catch{return ask('아직 저장하지 못했어요','지금 로그아웃하면 이 폰에서 새로 한 기록이 사라질 수 있어요','그래도 로그아웃',out)}out()}
 function out(){const t=me?.at;clearTimeout(pushT);pushT=0;me=null;LS.set(AK,null);LS.set(OK,null);blank();save();dressUp();sync='';acTab='in';acErr='';if(t)call('/auth/v1/logout?scope=local',{token:t}).catch(()=>{});show('home')}
 async function quit(){try{await call('/rest/v1/rpc/panpong_leave',{token:await token(),body:{}});out();toast('!','탈퇴했어요','기록을 모두 지웠어요')}catch(e){acErr=ERR[e.code]||'잘 안 됐어요. 잠시 뒤에 다시 해 주세요';drawAc()}}
@@ -1546,10 +1550,10 @@ function drawAc(email=''){if(!$('acbox'))return;const up=acTab==='up';
   if(me){$('acbox').innerHTML=`<section class="box"><h2></h2><p>${total()} / 75 별 · ${sync||'기록이 계정에 저장돼요'}</p><button class="mid" data-c="out">로그아웃</button></section><button class="box low" data-c="quit">탈퇴하기</button><p class="err">${acErr}</p>`;$('acbox').querySelector('h2').textContent=me.email;return}
   $('acbox').innerHTML=`<div class="seg"><button data-c="in" aria-pressed="${!up}">로그인</button><button data-c="up" aria-pressed="${up}">가입하기</button></div>
 <form id="acf" class="box" novalidate><label>이메일<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>비밀번호<input name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'placeholder="8자 이상"':''} required></label>${up?`<label class="ck"><input name="ok" type="checkbox"><span>만 14세 이상이고, <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에 동의해요</span></label>`:''}<p class="err" id="ace" role="alert"></p><button class="big" id="acgo">${up?'가입하기':'로그인'}</button></form>
-<p>${Object.keys(sv.s).length?'지금까지 딴 별은 계정으로 옮겨져요':'로그인하지 않아도 게임은 할 수 있어요'}</p>`;$('acf').email.value=email;$('ace').textContent=acErr;$('acf').onsubmit=e=>{e.preventDefault();enter()}}
+<p>${Object.keys(sv.s).length?'지금까지 딴 별은 계정으로 옮겨져요':up?'가입하면 바로 시작할 수 있어요':'처음이라면 위에서 가입하기를 눌러 주세요'}</p>`;$('acf').email.value=email;$('ace').textContent=acErr;$('acf').onsubmit=e=>{e.preventDefault();enter()}}
 if(CLOUD){$('acbox').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c==='in'||c==='up'){const v=$('acf')?.email.value;acTab=c;acErr='';drawAc(v)}
     if(c==='out')leave();if(c==='quit')ask('정말 탈퇴할까요?','계정과 별, 꾸미기가 모두 사라지고 되돌릴 수 없어요','탈퇴하기',quit)};
-  $('who').onclick=()=>{from='home';acErr='';show('acct')};$('who').hidden=false;
+  $('who').onclick=()=>{from='home';acErr='';show('acct')};
   addEventListener('online',()=>me&&later());document.addEventListener('visibilitychange',()=>{if(document.hidden&&pushT)push().catch(()=>{})});
   if(me)setTimeout(()=>pull().catch(()=>{}),1500)}
 return{later,draw:()=>drawAc(),on:()=>!!me}})();
