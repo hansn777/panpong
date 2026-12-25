@@ -1556,7 +1556,7 @@ return{later,draw:()=>drawAc(),on:()=>!!me}})();
 if(self.CLOUD)drawHome();
 const hot=self.claude?.hot;
 function start(d){
-  apply();try{init();ready=true}catch(e){$('wait').textContent='이 기기에서는 3D 화면을 열 수 없어요';$('wait').nextElementSibling.hidden=true;console.error(e);return}
+  apply();try{init();ready=true}catch(e){$('wait').textContent='이 기기에서는 3D 화면을 열 수 없어요';$('wait').nextElementSibling.hidden=$('wait').parentNode.lastElementChild.hidden=true;console.error(e);return}
   gfx(0);skinBall();
   if(d?.scr==='play'&&STAGES[d.st]){$('home').classList.add('open');play1(d.st);if(Array.isArray(d.set))d.set.forEach((v,i)=>put(i,+v));tries=+d.tries||0;row=+d.row||0;sel=0;showSet();showTop();return}
   show('home');R.compile(scene,cam);setTimeout(()=>{$('home').classList.add('open');homeCam(true);wake()},350);
