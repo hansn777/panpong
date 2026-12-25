@@ -15,8 +15,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "IBM Plex San
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--good);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#top{display:grid;grid-template-columns:1fr auto 1fr}#top .lvl{height:44px;padding:0 20px;border-radius:16px;background:var(--red);color:#fff8f0;font:22px/1 Jua,sans-serif;box-shadow:0 0 0 3px #fff8f0,0 6px 0 #8f2238}
-#top .try{justify-self:end;height:36px;padding:0 12px 0 10px;border-radius:18px;background:#fff8f0;color:var(--soft);box-shadow:0 3px 0 #e9a9b1;font:600 14px/1 "IBM Plex Sans KR",sans-serif}#top .try i{width:14px;height:14px;margin:0 6px 0 0;border-radius:50%;background:var(--ball)}#top .try b{margin:0 1px 0 0;font:400 19px/1 Jua,sans-serif;color:var(--ink)}
 </style></head><body>
 <style>
 #view{position:fixed;inset:0;overflow:hidden;background:#ffd9dd}
@@ -175,6 +173,11 @@ body:has(#win:not([hidden])) :is(#panel,#card){visibility:hidden}
 body[data-side=left] #panel{grid-template-columns:92px minmax(0,1fr)}body[data-side=left] #go{order:-1}body[data-side=left] #eye{right:auto;left:max(12px,calc(50% - 230px))}
 @media(max-height:480px) and (orientation:landscape){#top{left:0;right:390px;width:auto;transform:none;padding:0 12px}#card{left:auto;right:78px;width:292px;transform:none;top:auto;bottom:142px}#win{inset:auto 10px 10px auto;transform:none;width:360px;padding-bottom:12px;animation:none}#stars svg{width:52px;height:52px}#stars svg:nth-child(2){width:66px;height:66px}#stars{margin-top:-24px}#win .big{height:52px;margin-top:8px}#win .sm{margin-top:10px}#win .sm button{height:44px}#win h1{font-size:24px}#toast{top:12px}
 body[data-side=left] #panel{right:auto;left:10px}body[data-side=left] #top{left:390px;right:0}body[data-side=left] #card{right:auto;left:78px}body[data-side=left] #eye{left:10px}body[data-side=left] #skip{right:auto;left:10px}}
+body #top{display:grid;grid-template-columns:52px 1fr 52px;align-items:center}
+body #top :is(.pz,.try){width:52px;height:52px;border-radius:18px;background:#fff8f0;box-shadow:0 3px 0 #e9a9b1}
+body #top .lvl{justify-self:center;height:46px;padding:0 24px;border-radius:18px;background:var(--red);color:#fff8f0;font:23px/1 Jua,sans-serif;box-shadow:0 0 0 3px #fff8f0,0 6px 0 #8f2238}
+@media not all and (max-height:480px) and (orientation:landscape){body #card{top:calc(max(12px,env(safe-area-inset-top)) + 62px);justify-content:center;text-align:center}body #card p{text-align:center}}
+body #top .try{flex-direction:column;justify-content:center;gap:3px;color:var(--ink)}body #top .try small{font:600 12px/1 "IBM Plex Sans KR",sans-serif;color:var(--soft)}body #top .try b{margin:0;font:400 21px/1 Jua,sans-serif}
 </style>
 <div id="home" class="scr">
 <div id="sign"><svg viewBox="0 0 390 236" role="img" aria-label="팬퐁, 트릭샷 맛집 거리">
@@ -511,7 +514,7 @@ function dragger(i,sens,t,p){const [lo,hi]=sens[i],log=[[t,p,set[i]]];let val=se
 const canSet=()=>mode==='aim'&&scr==='play',GRIP=()=>[.5,1,1.8][cfg.drag];
 const pct=v=>(v-PMIN)/(PMAX-PMIN)*100+'%';
 function needle(v){$('needle').style.left=$('bar').querySelector('u').style.width=pct(v);const m=$('mark'),z=$('zone');m.hidden=!pw;if(pw)m.style.left=`clamp(24px,${pct(pw)},100% - 24px)`;z.hidden=st>0;if(!st){z.style.left=pct(STAGES[0].ans[2]-.08);z.style.width='8%'}}
-function showTop(){$('top').innerHTML=`<button class="pz" aria-label="일시정지">${ARW}</button><div class="lvl">${st+1}단계</div><div class="try"><i></i><b>${mode==='fly'||last?.ok?Math.max(1,tries):tries+1}</b>번째 시도</div>`}
+function showTop(){$('top').innerHTML=`<button class="pz" aria-label="일시정지">${ARW}</button><div class="lvl">${st+1}단계</div><div class="try" role="img" aria-label="${mode==='fly'||last?.ok?Math.max(1,tries):tries+1}번째 시도"><small>시도</small><b>${mode==='fly'||last?.ok?Math.max(1,tries):tries+1}</b></div>`}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 $('top').onclick=e=>{if(e.target.closest('.pz'))pause()};
 // 한 줄 알림: 굵은 글 + 보조 글
