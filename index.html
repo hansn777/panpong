@@ -63,7 +63,7 @@ body[data-m=hold] #bar,body[data-m=fly] #bar{display:grid}body[data-m=hold] :is(
 <div id="vals" role="radiogroup" aria-label="각도와 방향"></div>
 <div id="tune"><button id="minus" aria-label="줄이기">−</button><div id="dial" role="slider" tabindex="0"><i id="was" hidden></i></div><button id="plus" aria-label="늘리기">+</button></div>
 <div id="bar" aria-hidden="true"><div><s id="zone" hidden></s><u></u><i id="mark" hidden></i><span id="needle"></span></div><p><span>약함</span><span>셈</span></p></div>
-</div><button id="go"></button></section>
+</div><button id="go"><span></span></button></section>
 <button id="eye">가까이</button><button id="skip">건너뛰기</button>
 <style>
 /* ---------- 화면들 ---------- */
@@ -178,6 +178,7 @@ body #top :is(.pz,.try){width:52px;height:52px;border-radius:18px;background:#ff
 body #top .lvl{justify-self:center;height:46px;padding:0 24px;border-radius:18px;background:var(--red);color:#fff8f0;font:23px/1 Jua,sans-serif;box-shadow:0 0 0 3px #fff8f0,0 6px 0 #8f2238}
 @media not all and (max-height:480px) and (orientation:landscape){body #card{top:calc(max(12px,env(safe-area-inset-top)) + 62px);justify-content:center;text-align:center}body #card p{text-align:center}}
 body #top .try{flex-direction:column;justify-content:center;gap:3px;color:var(--ink)}body #top .try small{font:600 12px/1 "IBM Plex Sans KR",sans-serif;color:var(--soft)}body #top .try b{margin:0;font:400 21px/1 Jua,sans-serif}
+#setbox .hint{margin:2px 0 8px;font-size:14px;color:var(--soft)}.novib [data-haptic-trigger],.novib [data-haptic-drag]{display:none}[data-haptic-trigger]{border-radius:inherit}#go>span{pointer-events:none}
 </style>
 <div id="home" class="scr">
 <div id="sign"><svg viewBox="0 0 390 236" role="img" aria-label="팬퐁, 트릭샷 맛집 거리">
@@ -425,7 +426,7 @@ function ask(h,p,yes,f){$('ask').hidden=false;$('ask').innerHTML=`<section class
 
 /* ---------- 설정 ---------- */
 const ROWS=[['drag','끌기 감도',['느리게','보통','빠르게']],['side','던지기 버튼',['왼쪽','오른쪽']],['hint','힌트',['기본','항상','끔']],['cam','카메라',['기본','덜 움직임']],['gfx','그래픽',['자동','가볍게']]];
-function drawSet(){$('setbox').innerHTML=`<section class="box">${[['bgm','배경음악'],['sfx','효과음']].map(([k,t])=>`<div class="row v"><label for="r-${k}">${t}</label><input id="r-${k}" type="range" min="0" max="100" value="${cfg[k]}"><output>${cfg[k]}</output></div>`).join('')}<div class="row t"><span id="vt">진동</span><button class="sw" role="switch" data-t="vib" aria-labelledby="vt" aria-checked="${!!cfg.vib}"></button></div></section>
+function drawSet(){$('setbox').innerHTML=`<section class="box">${[['bgm','배경음악'],['sfx','효과음']].map(([k,t])=>`<div class="row v"><label for="r-${k}">${t}</label><input id="r-${k}" type="range" min="0" max="100" value="${cfg[k]}"><output>${cfg[k]}</output></div>`).join('')}<div class="row t"><span id="vt">진동</span><button class="sw" role="switch" data-t="vib" aria-labelledby="vt" aria-checked="${!!cfg.vib}"></button></div>${HAP?'<p class="hint">아이폰에서는 버튼을 누르거나 다이얼을 돌릴 때 울려요</p>':''}</section>
 <section class="box">${ROWS.map(([k,t,o])=>`<div class="row"><span>${t}</span><div class="seg">${o.map((x,j)=>`<button data-k="${k}" data-j="${j}" aria-pressed="${cfg[k]===j}">${x}</button>`).join('')}</div></div>`).join('')}</section>
 ${TEST?`<section class="box"><div class="row t"><span id="at">모든 단계 열기 (테스트용)</span><button class="sw" role="switch" data-t="all" aria-labelledby="at" aria-checked="${!!cfg.all}"></button></div></section>`:''}
 <button id="wipe" class="box">기록 지우기</button><p>${canSave?NET?.on()?'기록이 이 휴대폰과 계정에 저장돼요':'기록은 이 휴대폰에만 저장돼요':'이 브라우저에서는 기록이 저장되지 않아요'}</p>`}
@@ -435,8 +436,8 @@ $('setbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=
   if(b.dataset.t)cfg[b.dataset.t]=+!cfg[b.dataset.t];else if(b.dataset.k)cfg[b.dataset.k]=+b.dataset.j;else return;const y=$('settings').scrollTop;save();apply();drawSet();$('settings').scrollTop=y;if(b.dataset.t==='vib'&&cfg.vib)buzz(40);
   $('setbox').querySelector(b.dataset.t?`[data-t=${b.dataset.t}]`:`[data-k=${b.dataset.k}][data-j="${b.dataset.j}"]`)?.focus()};
 let quiet=!!cfg.cam;
-function apply(){quiet=!!cfg.cam;document.body.dataset.side=cfg.side?'right':'left';vol();if(ready)gfx(cfg.gfx?2:0)}
-const buzz=n=>{if(cfg.vib)try{navigator.vibrate?.(n)}catch{}};
+function apply(){quiet=!!cfg.cam;document.body.classList.toggle('novib',!cfg.vib);document.body.dataset.side=cfg.side?'right':'left';vol();if(ready)gfx(cfg.gfx?2:0)}
+let HAP1=null;const buzz=n=>{if(cfg.vib)try{navigator.vibrate?navigator.vibrate(n):HAP1?.()}catch{}};
 
 /* ---------- 꾸미기 ---------- */
 const dt0=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`,O0=dt0(30,30,25),SH='M13 24c2-7 8-11 14-11l1 5c-5 0-9 3-11 8z';
@@ -484,7 +485,7 @@ const DIAL=[{k:'각도',u:'°',min:20,max:80,s:.1,f:1},{k:'방향',u:'°',min:-1
 $('vals').innerHTML=DIAL.map((d,i)=>i===2?`<p id="v2"><b>지난번 힘</b><output id="o2"></output></p>`:`<button id="v${i}" role="radio"><b>${d.k}</b><output id="o${i}"></output></button>`).join('');
 let sel=0;
 const say=(i,v)=>i===1?(v?(v>0?'우 ':'좌 ')+Math.abs(v).toFixed(1):'0.0'):v.toFixed(DIAL[i].f);
-const put=(i,v)=>{const d=DIAL[i],o=set[i];set[i]=+clamp(Math.round(v/d.s)*d.s,d.min,d.max).toFixed(d.f);if(i===0&&o!==set[0]&&st===0&&sv.g===0&&Math.abs(set[0]-45)>=2){sv.g=1;save();guide();card('좋아요! 이제 버튼을 꾹 눌러요','힘이 차오르다가 노란 칸에 닿으면 손을 떼요')}showSet()};
+const put=(i,v)=>{const d=DIAL[i],o=set[i];set[i]=+clamp(Math.round(v/d.s)*d.s,d.min,d.max).toFixed(d.f);if(i<2&&Math.floor(o)!==Math.floor(set[i])){buzz(5);hold1(dialH)}if(i===0&&o!==set[0]&&st===0&&sv.g===0&&Math.abs(set[0]-45)>=2){sv.g=1;save();guide();card('좋아요! 이제 버튼을 꾹 눌러요','힘이 차오르다가 노란 칸에 닿으면 손을 떼요')}showSet()};
 function showSet(){
   DIAL.forEach((d,i)=>{$('o'+i).innerHTML=i<2?say(i,set[i])+'<small>°</small>':pw?pw.toFixed(2):'–';if(i<2)$('v'+i).setAttribute('aria-checked',i===sel);$('v'+i).dataset.tip=tip&&tip.i===i?(i===1?(tip.up?'▶':'◀'):tip.up?'▲':'▼'):''});
   const d=DIAL[sel],e=$('dial');e.style.setProperty('--o',`calc(50% + ${-(Math.round((set[sel]-d.min)/d.s)%10)*8}px)`);
@@ -549,7 +550,7 @@ const frameWin=()=>{const w=$('win'),a=area(),land=a.r<a.w-20;W.f=Math.max(a.h,a
 function again(){beacon.visible=true;catHits=sulk=0;mode='aim';goText();ball.position.set(0,0,0);last=null;aim.visible=true;$('win').hidden=true;tries=0;prev=null;trail.visible=marks.visible=false;home();showTop();showSet();card(mission(st),'더 적은 횟수로 도전해 봐요')}
 
 /* ---------- 던지기 ---------- */
-const go=$('go'),goText=()=>{document.body.dataset.m=mode;go.innerHTML=mode==='hold'?'떼기!<small id="pv"></small>':'던지기<small>꾹 누르기</small>'};
+const go=$('go'),goText=()=>{document.body.dataset.m=mode;go.firstElementChild.innerHTML=mode==='hold'?'떼기!<small id="pv"></small>':'던지기<small>꾹 누르기</small>'};
 $('skip').onclick=()=>skip();
 // 누른 시간(ms) → 힘. 끝까지 차면 다시 내려온다
 const powAt=ms=>{const w=PMAX-PMIN,p=Math.max(0,ms)/1000*RATE%(2*w);return PMIN+(p<w?p:2*w-p)};
@@ -560,7 +561,7 @@ function up(e,cancel){go.classList.remove('down');if(mode!=='hold')return;hum(fa
   if(cancel){back();return}
   const T=now(e);if(T-hold<180){back();card('꾹 누르고 있어야 해요','누르는 동안 힘이 차올라요');return}
   // 지난번 힘 가까이에서 떼면 똑같은 힘으로 던진다
-  let v=+powAt(T-hold).toFixed(3),same=!!pw&&Math.abs(v-pw)<=SAME;if(same)v=pw;set[2]=v;needle(v);fire(clk+(STAGES[st].live?clamp((T-seen)/1000,-.05,.05):0),same)}
+  let v=+powAt(T-hold).toFixed(3),same=!!pw&&Math.abs(v-pw)<=SAME;if(same)v=pw;set[2]=v;needle(v);buzz(15);fire(clk+(STAGES[st].live?clamp((T-seen)/1000,-.05,.05):0),same)}
 function fire(ph=0,same=false){
   prev=set.slice();pw=set[2];tip=null;const s=STAGES[st],[a,d,v]=set,r=shoot(s,a,d,v,ph);r.ph=ph;r.same=same;r.late=s.live&&!r.ok&&shoot(s,a,d,v,0,true).ok;r.aid=aid;r.at=++tries;
   row=r.ok?0:row+1;last=r;
@@ -1496,7 +1497,7 @@ function land(){
 function frame(t){
   raf=0;const dt=Math.min(.05,(t-seen)/1000||.016);seen=t;let busy=false;
   if(cover())return;
-  if(mode==='hold'){busy=true;const v=powAt(performance.now()-hold),o=set[2];set[2]=v;needle(v);humAt(v);drawAim();const q=$('pv');if(q)q.textContent=v.toFixed(2);if(pw&&frame.h===hold&&(o-pw)*(v-pw)<0){tone(1320,.09,.08,'triangle');buzz(6)}frame.h=hold}
+  if(mode==='hold'){busy=true;const v=powAt(performance.now()-hold),o=set[2];set[2]=v;needle(v);humAt(v);drawAim();const q=$('pv');if(q)q.textContent=v.toFixed(2);if(pw&&frame.h===hold&&(o-pw)*(v-pw)<0){tone(1320,.09,.08,'triangle');buzz(12);hold1(goH)}else if(frame.h===hold&&Math.floor(o/.4)!==Math.floor(v/.4)){buzz(6);hold1(goH)}frame.h=hold}
   if(mode!=='home'&&STAGES[st].live&&!cart){if(fly)clk=fly.r.ph+fly.t;else if(!paused)clk+=dt;if(!paused)busy=true}if(fires.length||flips.length)hazardLook(t);
   if(cart){if(fly)clk=fly.r.ph+fly.t;else if(!paused)clk+=dt;cart.position.z=cart.userData.c.z+sway(cart.userData.c,clk);if(!paused)busy=true}
   if(mode==='home'&&!noFur&&dt>.04&&++slow>60){noFur=true;for(const f of kitty.userData.fur)f.visible=false}
@@ -1563,6 +1564,23 @@ if(CLOUD){$('acbox').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c
   if(me)setTimeout(()=>pull().catch(()=>{}),1500)}
 return{later,draw:()=>drawAc(),on:()=>!!me}})();
 if(self.CLOUD)drawHome();
+/* ---------- 진동 ----------
+   안드로이드는 navigator.vibrate로 울린다. 아이폰 사파리에는 그 기능이 없어서 스위치 부품의 "톡" 진동을 빌려 쓴다.
+   iOS 26.5부터는 손가락으로 직접 누르거나 끌 때만 울린다. 공이 날아가는 동안에는 울릴 수 없다.
+   아래 IH는 ios-haptics 3.4.0 (MIT, tijn.dev) */
+const HAP=!navigator.vibrate&&navigator.maxTouchPoints>0&&'switch' in HTMLInputElement.prototype;
+const IH=(()=>{function e(){return typeof navigator>`u`?!1:/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform===`MacIntel`&&navigator.maxTouchPoints>1}function t(t){return!!t&&typeof window<`u`&&e()}function n(){let e=document.createElement(`input`);return e.type=`checkbox`,e.setAttribute(`switch`,``),e.style.position=`absolute`,e.style.margin=`0`,e.addEventListener(`click`,e=>e.stopPropagation()),e}function r(e,t,n){let r=e.style.position,i=getComputedStyle(e).position===`static`;return i&&(e.style.position=`relative`),t.setAttribute(`aria-hidden`,`true`),t.style.position=`absolute`,t.style.inset=`0`,t.append(n),e.append(t),()=>{t.remove(),i&&e.style.position===`relative`&&(e.style.position=r)}}const i=new WeakMap;function a(){}function o(e){if(!t(e))return{trigger:a,destroy:a};let o=i.get(e);if(o)return o;let s=n();if(!(`switch`in s)||s.switch!==!0)return{trigger:a,destroy:a};let c=document.createElement(`div`);c.setAttribute(`data-haptic-drag`,``),Object.assign(c.style,{overflow:`clip`,pointerEvents:`none`,opacity:`0.01`}),s.tabIndex=-1,Object.assign(s.style,{top:`0`,left:`-14%`,width:`400%`,height:`100%`,direction:`ltr`,pointerEvents:`auto`,touchAction:`none`});let l=r(e,c,s),u=new AbortController,{signal:d}=u,f,p=0,m=!1,h=!1,g,_=0;function v(e){m=e,s.style.left=e?`-286%`:`-14%`}function y(){f?.abort(),f=void 0,window.clearTimeout(g),g=void 0}function b(e){if(!e.isTrusted||e.touches.length!==1)return;y(),cancelAnimationFrame(_),s.removeAttribute(`switch`),s.setAttribute(`switch`,``),v(s.checked),p=performance.now(),h=!1,f=new AbortController;let t={signal:f.signal,capture:!0,passive:!0};document.addEventListener(`touchstart`,y,t),document.addEventListener(`visibilitychange`,y,t),window.addEventListener(`blur`,y,t)}function x(){g=void 0,f&&(v(!m),s.getBoundingClientRect(),h=!0)}function S(){if(!f||g!==void 0)return;let e=225-(performance.now()-p);e>0?g=window.setTimeout(x,e):x()}function C(e){(!f||!h||e.type===`touchcancel`||e.touches.length)&&(e.cancelable&&e.preventDefault(),s.removeAttribute(`switch`)),y(),cancelAnimationFrame(_),_=requestAnimationFrame(()=>{s.setAttribute(`switch`,``),v(s.checked)})}s.addEventListener(`touchstart`,b,{passive:!0,signal:d}),s.addEventListener(`touchend`,C,{passive:!1,signal:d}),s.addEventListener(`touchcancel`,C,{passive:!1,signal:d});let w={trigger:S,destroy(){d.aborted||(u.abort(),y(),cancelAnimationFrame(_),l(),i.delete(e))}};return i.set(e,w),w}function s(e){if(!t(e)||e.querySelector(`:scope > [data-haptic-trigger]`))return;let i=document.createElement(`label`);i.setAttribute(`data-haptic-trigger`,``),i.style.touchAction=`manipulation`,i.style.setProperty(`-webkit-tap-highlight-color`,`transparent`);let a=n();Object.assign(a.style,{width:`1px`,height:`1px`,visibility:`hidden`}),r(e,i,a)}return{drag:o,tap:s}})();
+let goH=null,dialH=null;
+if(HAP){
+  // iOS 17.4~26.4: 코드로도 한 번 톡 울릴 수 있다. 그 뒤 버전에서는 아무 일도 없다
+  const l=document.createElement('label'),q=document.createElement('input');q.type='checkbox';q.setAttribute('switch','');l.style.display='none';l.append(q);document.head.append(l);HAP1=()=>l.click();
+  // 모든 버튼 위에 투명한 스위치를 얹는다. 누르면 톡 울리고, 원래 버튼에는 클릭을 그대로 넘긴다
+  const wrap=()=>{for(const b of document.querySelectorAll('button:not(#go)')){if([...b.children].some(c=>c.hasAttribute('data-haptic-trigger')))continue;IH.tap(b);const t=b.lastElementChild;if(t?.hasAttribute('data-haptic-trigger'))t.onclick=e=>{if(e.target!==t)return;e.stopPropagation();setTimeout(()=>b.click())}}};
+  wrap();new MutationObserver(wrap).observe(document.body,{childList:true,subtree:true});
+  goH=IH.drag(go);dialH=IH.drag($('dial'));
+}
+if(navigator.vibrate)addEventListener('click',e=>{if(e.target.closest?.('button'))buzz(8)},true);
+const hold1=h=>{if(cfg.vib)h?.trigger()};
 const hot=self.claude?.hot;
 function start(d){
   apply();try{init();ready=true}catch(e){$('wait').textContent='이 기기에서는 3D 화면을 열 수 없어요';$('wait').nextElementSibling.hidden=$('wait').parentNode.lastElementChild.hidden=true;console.error(e);return}
