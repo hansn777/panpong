@@ -67,10 +67,7 @@ body[data-m=hold] #bar,body[data-m=fly] #bar{display:grid}body[data-m=hold] :is(
 <button id="eye">가까이</button><button id="skip">건너뛰기</button>
 <style>
 /* ---------- 화면들 ---------- */
-#cnt{position:relative}#who{position:absolute;z-index:2;left:50%;top:-24px;transform:translateX(-50%);height:44px;padding:0 20px;border-radius:22px;background:#4a2a2a;color:#fff8f0;font:18px/1 Jua,JuaS,sans-serif;white-space:nowrap;box-shadow:0 3px 0 #8f2238}#home:not(.open) #who{display:none}
-#acbox{display:grid;gap:14px;padding:6px 18px 40px}#acbox .seg{display:grid;grid-template-columns:1fr 1fr}#acbox .box{padding:18px}#acbox h2{font-size:21px;overflow-wrap:anywhere}#acbox p{margin:6px 0 0;text-align:center;font-size:16px;line-height:1.45}#acbox section p{text-align:left;margin:6px 0 16px}
-#acbox label{display:grid;gap:6px;margin-bottom:14px;font-size:16px}#acbox input:not([type=checkbox]){height:52px;padding:0 16px;border:2px solid #e9a9b1;border-radius:18px;background:#fff;color:var(--ink);font:18px/1 "IBM Plex Sans KR",sans-serif;width:100%;box-sizing:border-box}#acbox input:focus-visible{outline:3px solid #d63f58;outline-offset:1px}
-#acbox .ck{grid-template-columns:28px minmax(0,1fr);align-items:center;line-height:1.4}#acbox .ck input{width:26px;height:26px;margin:0;accent-color:var(--red)}#acbox a{color:#b3223c}#acbox .err{min-height:22px;margin:0 0 10px;color:#b3223c;font-weight:600}#acbox .low{height:52px;font:17px/1 Jua,JuaS,sans-serif}
+#cnt{position:relative}
 .cells .shutc{background:#f7e3e3;box-shadow:none}.cells .shutc svg{display:block;margin:2px auto 4px}.cells .shutc small{color:#8a5f66;font-size:15px}
 [hidden]{display:none!important}
 .scr{position:fixed;inset:0;z-index:5;overflow:hidden auto;overscroll-behavior:contain;color:var(--ink)}
@@ -242,11 +239,10 @@ body[data-shop="5"] #top .lvl{background:#1c86a3;box-shadow:0 0 0 3px #fff8f0,0 
 </svg></div>
 <div id="win0"><span class="l"></span><span class="r"></span><div id="glass"><div id="shut"><b>곧 열어요</b></div></div><div id="awn"><svg viewBox="0 0 390 86" aria-hidden="true"><path d="M26 40h338v40H26z" fill="#4a2a2a" opacity=".22"></path><path d="M20.0 0H58.9L43.3 44a21.7 21.7 0 0 1-43.3 0z" fill="#e5506a"></path><path d="M58.9 0H97.8L86.7 44a21.7 21.7 0 0 1-43.3 0z" fill="#fff8f0"></path><path d="M97.8 0H136.7L130.0 44a21.7 21.7 0 0 1-43.3 0z" fill="#e5506a"></path><path d="M136.7 0H175.6L173.3 44a21.7 21.7 0 0 1-43.3 0z" fill="#fff8f0"></path><path d="M175.6 0H214.4L216.7 44a21.7 21.7 0 0 1-43.3 0z" fill="#e5506a"></path><path d="M214.4 0H253.3L260.0 44a21.7 21.7 0 0 1-43.3 0z" fill="#fff8f0"></path><path d="M253.3 0H292.2L303.3 44a21.7 21.7 0 0 1-43.3 0z" fill="#e5506a"></path><path d="M292.2 0H331.1L346.7 44a21.7 21.7 0 0 1-43.3 0z" fill="#fff8f0"></path><path d="M331.1 0H370.0L390.0 44a21.7 21.7 0 0 1-43.3 0z" fill="#e5506a"></path><path d="M20 0h350v7H20z" fill="#8f2238"></path></svg></div></div>
 <div id="cnt"><div id="load"><b id="wait">가게 문을 여는 중</b><div role="progressbar" aria-label="불러오는 중"><i></i></div><span>팬에 난 공 자국을 가운데로 모으면 쉬워져요</span></div>
-<button id="who" hidden></button><div><button class="big" id="start"></button><nav id="menu"><button class="key" data-go="stages"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="3"></rect><rect x="16" y="3" width="9" height="9" rx="3"></rect><rect x="3" y="16" width="9" height="9" rx="3"></rect><rect x="16" y="16" width="9" height="9" rx="3"></rect></svg>단계</button><button class="key" data-go="dress"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 16C2 15 3 7 9 8c1-6 10-6 11 0 6-1 7 7 1 8v8H7z"></path><path d="M7 20h14"></path></svg>꾸미기</button><button class="key" data-go="chal"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 1 7 4 7M20 6h4c0 5-1 7-4 7M14 18v5M9 24h10"></path></svg>도전</button><button class="key" data-go="settings"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8M19 8h6M3 20h4M15 20h10"></path><circle cx="15" cy="8" r="4"></circle><circle cx="11" cy="20" r="4"></circle></svg>설정</button></nav><p id="nosave" hidden>이 브라우저에서는 기록이 저장되지 않아요</p></div></div>
+<div><button class="big" id="start"></button><nav id="menu"><button class="key" data-go="stages"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="3"></rect><rect x="16" y="3" width="9" height="9" rx="3"></rect><rect x="3" y="16" width="9" height="9" rx="3"></rect><rect x="16" y="16" width="9" height="9" rx="3"></rect></svg>단계</button><button class="key" data-go="dress"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 16C2 15 3 7 9 8c1-6 10-6 11 0 6-1 7 7 1 8v8H7z"></path><path d="M7 20h14"></path></svg>꾸미기</button><button class="key" data-go="chal"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4h12v8a6 6 0 0 1-12 0zM8 6H4c0 5 1 7 4 7M20 6h4c0 5-1 7-4 7M14 18v5M9 24h10"></path></svg>도전</button><button class="key" data-go="settings"><svg width="30" height="30" viewBox="0 0 28 28" fill="none" stroke="#d63f58" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8h8M19 8h6M3 20h4M15 20h10"></path><circle cx="15" cy="8" r="4"></circle><circle cx="11" cy="20" r="4"></circle></svg>설정</button></nav><p id="nosave" hidden>이 브라우저에서는 기록이 저장되지 않아요</p></div></div>
 </div>
 <div id="stages" class="scr page" hidden><div class="aw"></div><header class="hd"><button class="back" data-back aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#d63f58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 6 11l8 8"/></svg></button><h1>맛집 거리</h1><div class="pill" id="sum"></div></header><main id="packs"></main></div>
 <div id="settings" class="scr page" hidden><header class="hd"><button class="back" data-back aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#d63f58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 6 11l8 8"/></svg></button><h1>설정</h1></header><main id="setbox"></main></div>
-<div id="acct" class="scr page" hidden><header class="hd"><button class="back" data-back aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#d63f58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 6 11l8 8"/></svg></button><h1>내 계정</h1></header><main id="acbox"></main></div>
 <div id="chal" class="scr page" hidden><header class="hd"><button class="back" data-back aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#d63f58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 6 11l8 8"/></svg></button><h1>도전 과제</h1><div class="pill" id="csum"></div></header><main id="clist"></main></div>
 <div id="dress" class="scr" hidden><header class="hd"><button class="back" data-back aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#d63f58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3 6 11l8 8"/></svg></button><span></span><div class="pill" id="dsum"></div></header><section id="dsheet"><div><h1>꾸미기</h1><div class="seg" id="tabs"></div></div><div id="items"></div></section></div>
 <div id="pack" class="scr" hidden></div>
@@ -255,7 +251,6 @@ body[data-shop="5"] #top .lvl{background:#1c86a3;box-shadow:0 0 0 3px #fff8f0,0 
 <section id="win" class="sheet" aria-live="polite" hidden></section>
 <svg id="finger" viewBox="0 0 64 80" hidden aria-hidden="true"><path d="M24 40V12a7 7 0 0 1 14 0v22l14 4c6 2 8 6 7 12l-3 16c-1 6-5 10-11 10H33c-5 0-8-2-11-6L8 52c-3-5 3-11 8-7z" fill="#fff8f0" stroke="#4a2a2a" stroke-width="4" stroke-linejoin="round"/></svg>
 <div id="toast" role="status" hidden></div>
-<script src="config.js"></script>
 <script src="three.min.js"></script>
 <script>
 {
@@ -425,8 +420,8 @@ const OLDP=[['밀짚모자',10],['왕관',20],['파티 모자',30],['산타 모�
 {let b=null;try{b=JSON.parse(localStorage.getItem(KEY)||'null');localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){if(!(e instanceof SyntaxError))canSave=false}Object.assign(sv,clean(b))}
 const CFG={bgm:60,sfx:100,vib:1,drag:1,side:1,hint:0,cam:matchMedia('(prefers-reduced-motion:reduce)').matches?1:0,gfx:0,all:0};
 const cfg={...CFG};for(const k in CFG){const v=+sv.cfg[k],hi=k==='bgm'||k==='sfx'?100:k==='hint'||k==='drag'?2:1;if(Number.isFinite(v)&&v>=0&&v<=hi)cfg[k]=v}
-const TEST=!self.CLOUD;if(!TEST)cfg.all=0;let NET=null;
-const save=()=>{NET?.later();sv.cfg={...cfg};try{localStorage.setItem(KEY,JSON.stringify(sv));canSave=true}catch{canSave=false}$('nosave').hidden=canSave};
+cfg.all=0;
+const save=()=>{sv.cfg={...cfg};try{localStorage.setItem(KEY,JSON.stringify(sv));canSave=true}catch{canSave=false}$('nosave').hidden=canSave};
 const total=()=>Object.values(sv.s).reduce((a,b)=>a+b,0),PACKS=['컵케이크 가게','케이크 가게','젤리 가게','도넛 가게','스테이크 가게','조개구이 가게'];
 const five=[...Array(PER).keys()],wins=k=>five.filter(j=>sv.s[k*PER+j]).length,got9=k=>five.reduce((a,j)=>a+(sv.s[k*PER+j]||0),0);
 // 다음 가게는 앞 가게 10단계를 깨면 열린다. 가게 안에서는 앞 단계를 깨야 다음이 열린다
@@ -437,13 +432,12 @@ if(!can(sv.last))sv.last=front();
 let scr='home',from='home',paused=false,tab='hat',packNow=0;
 const cover=()=>['stages','settings','chal'].includes(scr);
 const ARW='<svg width="24" height="24" viewBox="0 0 24 24" fill="#d63f58" aria-hidden="true"><rect x="5" y="3" width="5" height="18" rx="2"/><rect x="14" y="3" width="5" height="18" rx="2"/></svg>';
-const needIn=n=>!!self.CLOUD&&!NET?.on()&&!['home','acct','settings'].includes(n);
-function show(n){if(needIn(n)){from='home';n='acct'}if(n==='acct')setTimeout(()=>NET?.draw());scr=n;for(const e of document.querySelectorAll('.scr'))if(e.id!=='ask')e.hidden=e.id!==n;$('ask').hidden=true;document.body.dataset.scr=n;
+function show(n){scr=n;for(const e of document.querySelectorAll('.scr'))if(e.id!=='ask')e.hidden=e.id!==n;$('ask').hidden=true;document.body.dataset.scr=n;
   const el=$(n);if(el)el.scrollTop=0;({home:drawHome,stages:drawStages,settings:drawSet,chal:drawChal,dress:drawDress,pause:drawPause}[n]||(()=>{}))();
   if(n==='home'||n==='dress'||n==='pack')toHome();music();guide();wake()}
 function toHome(){if(mode!=='home'||packNow&&scr!=='pack'){if(scr!=='pack')packNow=0;mode='home';fly=null;last=null;tip=null;sulk=0;mood=null;$('win').hidden=true;$('card').hidden=true;goText();if(ready){build();near=false}}homeCam(true)}
-function play1(i){if(needIn('play'))return show('acct');if(!can(i))i=front();sv.last=i;save();show('play');paused=false;pick(i)}
-function drawHome(){$('who').textContent=NET?.on()?'내 계정':'로그인';$('who').hidden=!NET?.on();const n=total();$('start').innerHTML=needIn('play')?'로그인하고 시작':`게임 시작<span>${((can(sv.last)?sv.last:front()))%PER+1}단계</span>`;$('nosave').hidden=canSave;
+function play1(i){if(!can(i))i=front();sv.last=i;save();show('play');paused=false;pick(i)}
+function drawHome(){const n=total();$('start').innerHTML=`게임 시작<span>${((can(sv.last)?sv.last:front()))%PER+1}단계</span>`;$('nosave').hidden=canSave;
   const b=document.querySelector('[data-go=dress]');b.classList.toggle('new',[...HATS,...BALLS].some(x=>x[1]&&x[1]<=n&&!sv.seen[x[0]]))}
 $('start').onclick=()=>play1(sv.last);
 $('menu').onclick=e=>{const b=e.target.closest('[data-go]');if(b){from='home';street=-1;show(b.dataset.go)}};
@@ -479,8 +473,7 @@ function ask(h,p,yes,f){$('ask').hidden=false;$('ask').innerHTML=`<section class
 const ROWS=[['drag','끌기 감도',['느리게','보통','빠르게']],['side','던지기 버튼',['왼쪽','오른쪽']],['hint','힌트',['기본','항상','끔']],['cam','카메라',['기본','덜 움직임']],['gfx','그래픽',['자동','가볍게']]];
 function drawSet(){$('setbox').innerHTML=`<section class="box">${[['bgm','배경음악'],['sfx','효과음']].map(([k,t])=>`<div class="row v"><label for="r-${k}">${t}</label><input id="r-${k}" type="range" min="0" max="100" value="${cfg[k]}"><output>${cfg[k]}</output></div>`).join('')}<div class="row t"><span id="vt">진동</span><button class="sw" role="switch" data-t="vib" aria-labelledby="vt" aria-checked="${!!cfg.vib}"></button></div>${HAP?'<p class="hint">아이폰에서는 버튼을 누르거나 다이얼을 돌릴 때 울려요</p>':''}</section>
 <section class="box">${ROWS.map(([k,t,o])=>`<div class="row"><span>${t}</span><div class="seg">${o.map((x,j)=>`<button data-k="${k}" data-j="${j}" aria-pressed="${cfg[k]===j}">${x}</button>`).join('')}</div></div>`).join('')}</section>
-${TEST?`<section class="box"><div class="row t"><span id="at">모든 단계 열기 (테스트용)</span><button class="sw" role="switch" data-t="all" aria-labelledby="at" aria-checked="${!!cfg.all}"></button></div></section>`:''}
-<button id="wipe" class="box">기록 지우기</button><p>${canSave?NET?.on()?'기록이 이 휴대폰과 계정에 저장돼요':'기록은 이 휴대폰에만 저장돼요':'이 브라우저에서는 기록이 저장되지 않아요'}</p>`}
+<button id="wipe" class="box">기록 지우기</button><p>${canSave?'기록은 이 휴대폰에만 저장돼요':'이 브라우저에서는 기록이 저장되지 않아요'}</p><p><a href="privacy.html" style="color:inherit">개인정보 처리방침</a></p>`}
 $('setbox').oninput=e=>{const k=e.target.id?.slice(2);if(k in cfg){cfg[k]=+e.target.value;e.target.nextSibling.textContent=cfg[k];apply()}};
 $('setbox').onchange=()=>{save();if(cfg.sfx)tone(784,.2,.3)};
 $('setbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='wipe')return ask('기록을 지울까요?','별, 꾸미기, 도전 과제가 모두 사라져요','모두 지우기',()=>{sv={v:2,s:{},m:{},a:{},last:0,hat:0,ball:0,ch:{},cat:0,g:0,done:{},seen:{},own:{},op:0,cfg:{},r:5};perf=0;save();wearHat();skinBall();show('home')});
@@ -1854,53 +1847,8 @@ const away=()=>{if(mode==='hold')up(null,true)};addEventListener('blur',away);do
 let idle=0;
 const ZERO={x:0,y:0,z:0};
 function wake(){if(ready&&!raf)raf=requestAnimationFrame(frame)}
-NET=(()=>{
-/* ---------- 로그인과 이어 하기 ----------
-   config.js에 주소와 공개 키가 있을 때만 켜진다. 기록은 언제나 이 폰에 먼저 저장하고, 로그인하면 계정에도 올린다 */
-const CLOUD=self.CLOUD&&self.CLOUD.url&&self.CLOUD.key?self.CLOUD:null,AK='panpong-auth',OK='panpong-owner';
-const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let me=CLOUD?LS.get(AK):null,sync='',pushT=0,acTab=LS.get('panpong-been')?'in':'up',acErr='',busyAc=false,renew=null;
-const ERR={invalid_credentials:'이메일이나 비밀번호가 맞지 않아요',user_already_exists:'이미 가입한 이메일이에요. 로그인해 주세요',email_exists:'이미 가입한 이메일이에요. 로그인해 주세요',weak_password:'비밀번호를 더 어렵게 만들어 주세요',email_address_invalid:'이메일 주소를 다시 확인해 주세요',validation_failed:'이메일 주소를 다시 확인해 주세요',over_request_rate_limit:'잠시 뒤에 다시 해 주세요',over_email_send_rate_limit:'잠시 뒤에 다시 해 주세요',signup_disabled:'지금은 가입을 받지 않아요',email_not_confirmed:'메일함에서 가입 확인을 먼저 눌러 주세요',net:'인터넷 연결을 확인해 주세요'};
-async function call(path,{method='POST',body,token,head={}}={}){let r;try{r=await fetch(CLOUD.url+path,{method,headers:{apikey:CLOUD.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...head},body:body===undefined?undefined:JSON.stringify(body)})}catch{throw{code:'net'}}
-  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch{}if(!r.ok)throw{code:j?.error_code||j?.code||String(r.status),status:r.status};return j}
-const keep=j=>{me={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,email:j.user.email};LS.set(AK,me);LS.set('panpong-been',1)};
-// 열쇠가 곧 만료되면 새로 받는다. 여러 곳에서 불러도 한 번만
-async function token(){if(!me)throw{code:'out'};if(Date.now()<me.exp-60000)return me.at;
-  renew??=call('/auth/v1/token?grant_type=refresh_token',{body:{refresh_token:me.rt}}).then(keep).finally(()=>renew=null);
-  try{await renew}catch(e){if(e.status>=400&&e.status<500&&e.status!==429){me=null;LS.set(AK,null);acTab='in';acErr='다시 로그인해 주세요';drawAc();if(scr==='home')drawHome()}throw e}return me.at}
-const pack=()=>({v:2,r:sv.r,s:sv.s,m:sv.m,a:sv.a,last:sv.last,hat:sv.hat,ball:sv.ball,ch:sv.ch,cat:sv.cat,g:sv.g,done:sv.done,seen:sv.seen,own:sv.own,op:sv.op});
-// 두 기록을 합친다. 별은 많은 쪽, 횟수는 적은 쪽을 남겨서 어느 쪽도 잃지 않는다
-function blend(raw){const c=clean(raw);if(!c)return;for(const i in c.s){sv.s[i]=Math.max(sv.s[i]||0,c.s[i]);sv.m[i]=Math.min(sv.m[i]||9999,c.m[i]||9999);sv.a[i]??=c.a[i];if(!sv.a[i])delete sv.a[i]}
-  for(const k of ['ch','done','seen','own'])sv[k]={...c[k],...sv[k]};sv.op=Math.max(sv.op,c.op);sv.cat=Math.max(sv.cat,c.cat);sv.g=Math.max(sv.g,c.g);sv.last=Math.max(sv.last,c.last);if(!sv.hat)sv.hat=c.hat;if(!sv.ball)sv.ball=c.ball}
-async function pull(){const id=me.id,t=await token(),j=await call(`/rest/v1/panpong_saves?select=data&user_id=eq.${id}`,{method:'GET',token:t});if(!me||me.id!==id)return;
-  const own=LS.get(OK);if(own&&own!==id)blank();LS.set(OK,id);if(j?.[0]?.data)blend(j[0].data);save();dressUp();await push()}
-async function push(){clearTimeout(pushT);pushT=0;if(!me)return;const t=await token();await call('/rest/v1/panpong_saves?on_conflict=user_id',{token:t,head:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:me.id,data:pack()}});sync='방금 저장했어요';if(scr==='acct')drawAc()}
-const later=()=>{if(!me)return;clearTimeout(pushT);pushT=setTimeout(()=>push().catch(e=>{sync=e.code==='net'?'인터넷이 연결되면 저장할게요':sync}),2500)};
-const dressUp=()=>{if(ready){wearHat();skinBall()}if(scr==='home')drawHome();if(scr==='stages')drawStages()};
-function blank(){sv={v:2,s:{},m:{},a:{},last:0,hat:0,ball:0,ch:{},cat:0,g:0,done:{},seen:{},own:{},op:0,cfg:{},r:5};perf=0}
-async function enter(){const f=$('acf');if(busyAc||!f)return;const email=f.email.value.trim(),password=f.pw.value;acErr='';
-  if(!/^\S+@\S+\.\S+$/.test(email))acErr='이메일 주소를 다시 확인해 주세요';else if(password.length<(acTab==='up'?8:1))acErr=acTab==='up'?'비밀번호는 8자 이상이어야 해요':'비밀번호를 적어 주세요';else if(acTab==='up'&&!f.ok.checked)acErr='위 내용을 확인하고 체크해 주세요';
-  if(acErr){$('ace').textContent=acErr;return}
-  busyAc=true;$('acgo').disabled=true;$('acgo').textContent='잠시만요';
-  try{const j=await call(acTab==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{body:{email,password}});
-    if(!j.access_token){acErr='메일함에서 가입 확인을 누른 뒤 로그인해 주세요';acTab='in'}else{keep(j);sync='기록을 맞추는 중이에요';drawAc();try{await pull();toast('★',acTab==='up'?'가입했어요':'로그인했어요','다른 폰에서도 이어 할 수 있어요')}catch{sync='기록을 아직 못 맞췄어요. 잠시 뒤 다시 할게요'}}
-  }catch(e){acErr=ERR[e.code]||'잘 안 됐어요. 잠시 뒤에 다시 해 주세요'}
-  busyAc=false;if(scr==='acct'){if(me)show('home');else drawAc(email)}}
-async function leave(){try{await push()}catch{return ask('아직 저장하지 못했어요','지금 로그아웃하면 이 폰에서 새로 한 기록이 사라질 수 있어요','그래도 로그아웃',out)}out()}
-function out(){const t=me?.at;clearTimeout(pushT);pushT=0;me=null;LS.set(AK,null);LS.set(OK,null);blank();save();dressUp();sync='';acTab='in';acErr='';if(t)call('/auth/v1/logout?scope=local',{token:t}).catch(()=>{});show('home')}
-async function quit(){try{await call('/rest/v1/rpc/panpong_leave',{token:await token(),body:{}});out();toast('!','탈퇴했어요','기록을 모두 지웠어요')}catch(e){acErr=ERR[e.code]||'잘 안 됐어요. 잠시 뒤에 다시 해 주세요';drawAc()}}
-function drawAc(email=''){if(!$('acbox'))return;const up=acTab==='up';
-  if(me){$('acbox').innerHTML=`<section class="box"><h2></h2><p>${total()} / 540 별 · ${sync||'기록이 계정에 저장돼요'}</p><button class="mid" data-c="out">로그아웃</button></section><button class="box low" data-c="quit">탈퇴하기</button><p class="err">${acErr}</p>`;$('acbox').querySelector('h2').textContent=me.email;return}
-  $('acbox').innerHTML=`<div class="seg"><button data-c="in" aria-pressed="${!up}">로그인</button><button data-c="up" aria-pressed="${up}">가입하기</button></div>
-<form id="acf" class="box" novalidate><label>이메일<input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></label><label>비밀번호<input name="pw" type="password" autocomplete="${up?'new-password':'current-password'}" ${up?'placeholder="8자 이상"':''} required></label>${up?`<label class="ck"><input name="ok" type="checkbox"><span>만 14세 이상이고, <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에 동의해요</span></label>`:''}<p class="err" id="ace" role="alert"></p><button class="big" id="acgo">${up?'가입하기':'로그인'}</button></form>
-<p>${Object.keys(sv.s).length?'지금까지 딴 별은 계정으로 옮겨져요':up?'가입하면 바로 시작할 수 있어요':'처음이라면 위에서 가입하기를 눌러 주세요'}</p>`;$('acf').email.value=email;$('ace').textContent=acErr;$('acf').onsubmit=e=>{e.preventDefault();enter()}}
-if(CLOUD){$('acbox').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c==='in'||c==='up'){const v=$('acf')?.email.value;acTab=c;acErr='';drawAc(v)}
-    if(c==='out')leave();if(c==='quit')ask('정말 탈퇴할까요?','계정과 별, 꾸미기가 모두 사라지고 되돌릴 수 없어요','탈퇴하기',quit)};
-  $('who').onclick=()=>{from='home';acErr='';show('acct')};
-  addEventListener('online',()=>me&&later());document.addEventListener('visibilitychange',()=>{if(document.hidden&&pushT)push().catch(()=>{})});
-  if(me)setTimeout(()=>pull().catch(()=>{}),1500)}
-return{later,draw:()=>drawAc(),on:()=>!!me}})();
-if(self.CLOUD)drawHome();
+// 예전 로그인 정보가 남아 있으면 지운다. 게임 기록은 그대로 둔다
+for(const k of ['panpong-auth','panpong-owner','panpong-been'])try{localStorage.removeItem(k)}catch{}
 /* ---------- 진동 ----------
    안드로이드는 navigator.vibrate로 울린다. 아이폰 사파리에는 그 기능이 없어서 스위치 부품의 "톡" 진동을 빌려 쓴다.
    iOS 26.5부터는 손가락으로 직접 누르거나 끌 때만 울린다. 공이 날아가는 동안에는 울릴 수 없다.

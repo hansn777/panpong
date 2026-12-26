@@ -4,6 +4,6 @@
 
 - `index.html`: 게임 전체
 - `three.min.js`: 3D 라이브러리 three.js r160 (MIT)
-- `config.js`: Supabase 주소와 공개 키. 값이 있으면 로그인해야 게임이 열리고, 비어 있으면 로그인 없이 열려요.
-- `supabase.sql`: 기록을 저장하는 표와 권한
 - `privacy.html`: 개인정보 처리방침
+
+로그인은 없어요. 기록은 게임을 하는 기기의 브라우저에만 저장돼요.
