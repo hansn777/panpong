@@ -224,6 +224,31 @@ body{position:fixed;left:0;top:0;width:100%;height:var(--H,100%);transform:trans
 .done5 b{font-size:17px!important}.got svg.ic9{width:42px;height:42px}
 body[data-shop="5"] #top .lvl{background:#1c86a3;box-shadow:0 0 0 3px #fff8f0,0 6px 0 #11566a}body[data-shop="5"] #panel{--red:#17758f;background:#dff4f6f5;box-shadow:0 3px 0 #1c86a366}body[data-shop="5"] #go{background:#ff7f66}body[data-shop="5"] #go:not(.down){box-shadow:0 5px 0 #c44f3a}body[data-shop="5"] #top :is(.pz,.try){--red:#17758f;box-shadow:0 3px 0 #1c86a366}
 #top .wnd{position:absolute;right:0;top:calc(100% + 8px);width:52px;height:44px;border-radius:15px;background:#fff8f0;color:#17758f;display:grid;place-content:center;justify-items:center;gap:3px;box-shadow:0 3px 0 #1c86a366}.wnd small{font-size:12px;line-height:1;color:var(--ink)}.wnd svg{width:36px;height:16px;animation:wnd 1s ease-in-out infinite}.wnd svg.l{scale:-1 1}@keyframes wnd{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.wnd svg{animation:none}}
+/* ---------- 넓은 화면(폴드, 아이폰 듀오, 태블릿)과 가장자리 비우기 ----------
+   --sl, --sr은 카메라나 상태 표시줄이 차지하는 왼쪽과 오른쪽. 버튼은 이 안쪽에만 두고 배경은 끝까지 채운다 */
+:root{--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--mid:calc(50% + (var(--sl) - var(--sr))/2)}
+#top,#card,#panel,#skip{--w:min(100% - 20px - var(--sl) - var(--sr),460px);left:var(--mid)}
+#win{left:var(--mid);width:min(100% - 20px - var(--sl) - var(--sr),440px)}
+#toast,#dsheet,#pack>div{left:var(--mid)}#dsheet{width:min(100% - var(--sl) - var(--sr),460px)}#pack>div{width:min(100% - 20px - var(--sl) - var(--sr),420px)}#pack #pkt{width:min(100% - 36px - var(--sl) - var(--sr),420px)}
+#eye{right:max(12px + var(--sr),50% - 230px + var(--sr)/2)}body[data-side=left] #eye{left:max(12px + var(--sl),50% - 230px + var(--sl)/2)}
+.page{padding-left:var(--sl);padding-right:var(--sr)}#stages .aw{margin:0 calc(-1*var(--sr)) 0 calc(-1*var(--sl))}.dim{padding-left:calc(16px + var(--sl));padding-right:calc(16px + var(--sr))}
+#cnt{padding-left:calc(20px + var(--sl));padding-right:calc(20px + var(--sr))}#dress .hd{padding-left:calc(18px + var(--sl));padding-right:calc(18px + var(--sr))}
+@media(max-height:480px) and (orientation:landscape){#panel,#skip{left:auto;right:calc(10px + var(--sr))}#top{left:var(--sl);right:calc(390px + var(--sr))}#card{left:auto;right:calc(78px + var(--sr))}#eye{right:calc(10px + var(--sr))}#win{left:auto;right:calc(10px + var(--sr));width:360px}
+body[data-side=left] :is(#panel,#skip,#eye){right:auto;left:calc(10px + var(--sl))}body[data-side=left] #top{left:calc(390px + var(--sl));right:var(--sr)}body[data-side=left] #card{right:auto;left:calc(78px + var(--sl))}#dsheet{left:auto;right:0;transform:none;width:calc(min(50%,400px) + var(--sr));padding-right:calc(16px + var(--sr))}#dress .hd{margin:0;width:calc(100% - var(--sl) - var(--sr) - min(50%,400px))}}
+@media(max-height:480px) and (orientation:landscape) and (max-width:760px){#panel{width:330px}#win{width:330px}#top{right:calc(344px + var(--sr))}#card{width:252px}body[data-side=left] #top{left:calc(344px + var(--sl))}body #top .lvl{padding:0 14px;font-size:20px}}
+@media(min-width:600px) and (min-height:521px){
+#top,#panel{left:calc(14px + var(--sl));right:calc(14px + var(--sr));width:auto;transform:none}
+#panel{height:134px;padding:11px;border-radius:32px;gap:12px;grid-template-columns:minmax(0,1fr) clamp(150px,25%,260px)}body[data-side=left] #panel{grid-template-columns:clamp(150px,25%,260px) minmax(0,1fr)}
+body[data-m=fly] #panel{transform:translateY(calc(160px + env(safe-area-inset-bottom)))}
+#ctl{grid-template-rows:54px 50px}#vals button,#vals>p{padding-top:6px}#vals output{font-size:22px}#tune{grid-template-columns:64px minmax(0,1fr) 64px;gap:8px}#bar div{height:60px}
+#go{width:100%;height:106px;border-radius:26px;font-size:30px}#go small{font-size:15px}
+#eye{right:calc(14px + var(--sr));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 146px);width:70px;height:48px;font-size:17px}body[data-side=left] #eye{left:calc(14px + var(--sl))}
+#home{grid-template:"w" minmax(0,1fr) "c" auto/minmax(0,1fr);--side:0px}
+#sign{grid-area:w;align-self:start;justify-self:center;background:none;pointer-events:none;z-index:3;width:min(52vw,44vh,440px)}#sign svg{width:100%;margin:0}
+#glass{border:0}#awn{left:0;right:0;height:78px;background:radial-gradient(circle at 32px 44px,#e5506a 31.5px,transparent 32.5px) 0 0/128px 78px repeat-x,radial-gradient(circle at 96px 44px,#fff8f0 31.5px,transparent 32.5px) 0 0/128px 78px repeat-x,repeating-linear-gradient(90deg,#e5506a 0 64px,#fff8f0 64px 128px) 0 0/100% 44px no-repeat;filter:drop-shadow(0 5px 0 #4a2a2a30)}#awn svg{display:none}
+#cnt>div:not(#load){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}#start{height:84px}#menu{margin-top:0;gap:12px}.key{height:78px;font-size:16px}#cnt>div:not(#load) #nosave{grid-column:1/-1;margin:0}
+.page>*{max-width:720px}#stages #packs{max-width:720px}}
+@media(min-width:760px) and (min-height:900px){#panel{height:164px;padding:14px}#ctl{grid-template-rows:66px 62px}#go{height:132px;font-size:38px}#vals output{font-size:27px;line-height:30px}#vals b{font-size:16px;line-height:20px}#eye{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 178px)}body[data-m=fly] #panel{transform:translateY(calc(200px + env(safe-area-inset-bottom)))}#start{height:104px;font-size:42px}.key{height:98px;font-size:19px}}
 </style>
 <div id="home" class="scr">
 <div id="sign"><svg viewBox="0 0 390 236" role="img" aria-label="팬퐁, 트릭샷 맛집 거리">
@@ -1662,7 +1687,7 @@ function init(){
   c.onpointerup=e=>{if(d0)d0.ax<0?pet(e):canSet()&&d0.d.end(e.timeStamp);d0=null};c.onpointercancel=()=>d0=null;
 }
 const V={f:600,x:0,y:0},W={f:600,x:0,y:0};let peek=0;
-function size(){const v=$('view'),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,[2,1.4,1][lite]));R.setSize(w,h,false);cam.aspect=w/h;if(world){if(mode==='home')homeCam(true);else if(mode!=='fly'){if(last?.ok)frameWin();else home()}}wake()}
+function size(){const v=$('view'),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(devicePixelRatio,[2,1.4,1][lite]));R.setSize(w,h,false);cam.aspect=w/h;if(world){if(mode==='home'){if(scr==='home'&&ready&&world.userData.wide!==WIDE())return build();homeCam(true)}else if(mode!=='fly'){if(last?.ok)frameWin();else home()}}wake()}
 function area(){const v=$('view'),w=v.clientWidth,h=v.clientHeight,p=$('panel'),side=h<=480&&w>h;return{w,h,l:side&&!cfg.side?400:14,r:side&&cfg.side?w-400:w-14,t:side?64:138,b:side?h-14:p.offsetTop-12}}
 // 후보 시점마다 화면에 꽉 맞춰 보고, 팬이 크면서 서로 덜 겹치는 것을 고른다
 function fit(){
@@ -1739,15 +1764,24 @@ function shade(){const p=ball.position,s=STAGES[mode==='home'?0:st];let y=s.base
 
 const HX=1.23,HZ=-.27;                         // 시작 화면에서 고양이 옆 팬
 // 장면을 화면의 빈 자리(가게 창, 시트 위)에 맞춘다
+const WIDE=()=>innerWidth>=600&&innerHeight>520;
 function homeCam(cut){const v=$('view'),w=v.clientWidth,h=v.clientHeight,b=STAGES[0].base;let r={left:0,right:w,top:0,bottom:h},P,L,D,span,wid;
-  if(scr==='dress'){const q=$('dsheet').getBoundingClientRect();q.left>60&&q.top<h*.4?r.right=q.left:r.bottom=q.top+16;if(tab==='hat'){L=[1.05,b+.45,-.6];P=[.98,b+.64,.72];span=.62;wid=.5}else{L=[HX,b+.17,HZ];P=[HX-.25,b+.6,HZ+.8];span=.42;wid=.45}}
+  if(scr==='dress'){const q=$('dsheet').getBoundingClientRect();q.left>60&&(q.top<h*.4||h<=480&&innerWidth>h)?r.right=q.left:r.bottom=q.top+16;if(tab==='hat'){L=[1.05,b+.45,-.6];P=[.98,b+.64,.72];span=.62;wid=.5}else{L=[HX,b+.17,HZ];P=[HX-.25,b+.6,HZ+.8];span=.42;wid=.45}}
   else if(scr==='pack'){const q=$('pkc')?.getBoundingClientRect(),u=$('pkt')?.getBoundingClientRect(),wide=w>h&&h<=520;if(q?.height){if(wide)r.right=q.left;else r.bottom=q.top;if(!wide&&u?.height)r.top=Math.min(u.bottom+16,r.bottom-120)}L=[1.12,b+.33,-.4];P=[.8,b+.75,1.1];span=.86;wid=.72}
-  else{const q=$('glass').getBoundingClientRect();if(q.width)r={left:q.left,right:q.right,top:q.top+$('awn').offsetHeight*.52,bottom:q.bottom};L=[1.1,b+.35,-.5];P=[.82,b+.62,.95];span=.8;wid=.66}
-  D=Math.hypot(...P.map((p,i)=>p-L[i]));wantP=P;wantL=L;W.f=Math.max((r.bottom-r.top)/span,(r.right-r.left)/wid*.8)*D;if(scr!=='home')W.f=Math.min((r.bottom-r.top)/span,(r.right-r.left)/wid)*D;W.x=(r.left+r.right)/2-w/2;W.y=(r.top+r.bottom)/2-h/2;
+  else{const q=$('glass').getBoundingClientRect();if(q.width)r={left:q.left,right:q.right,top:q.top+$('awn').offsetHeight*.52,bottom:q.bottom};if(WIDE())r.top=$('sign').getBoundingClientRect().bottom-10;L=[1.1,b+.35,-.5];P=[.82,b+.62,.95];span=.8;wid=.66}
+  D=Math.hypot(...P.map((p,i)=>p-L[i]));wantP=P;wantL=L;W.f=Math.max((r.bottom-r.top)/span,(r.right-r.left)/wid*.8)*D;if(scr==='home'&&WIDE())W.f=(r.bottom-r.top)/span*D;if(scr!=='home')W.f=Math.min((r.bottom-r.top)/span,(r.right-r.left)/wid)*D;W.x=(r.left+r.right)/2-w/2;W.y=(r.top+r.bottom)/2-h/2;
   if(cut||quiet){cp.splice(0,3,...P);cl.splice(0,3,...L);Object.assign(V,W)}}
+// 가게마다 다른 대표 메뉴
+function treat(k,g,x,y,z,s){if(k===0)cupcake(g,x,y,z,'#f8a5b5',1.75*s);else if(k===1)bigCake(g,x,y,z,.5*s);else if(k===2)jellyCastle(g,x,y,z,.48*s);else if(k===3)donutTower(g,x,y,z,.44*s);else if(k===4)steakPlate(g,x,y,z,.42*s);else BEACH.feast(g)}
+// 넓은 화면의 첫 화면에서 양옆에 보이는 소품. 좁은 화면에서는 가게 창 밖이라 그리지 않는다
+function sides(k,b){const g=new THREE.Group();world.add(g);if(k===5)return;
+  doily(g,.2,b,-.5,.17);treat(k,g,.2,b,-.5,.85);plant(g,.36,b,-.95,.5);plant(g,2.0,b,-1.0,.6);doily(g,2.5,b,-.4,.2);treat(k,g,2.5,b,-.4,1);
+  // 벽에 거는 깃발
+  const C=['#ff8fa3','#fff3dc','#ffd24d','#a9ddcb','#c9b8f5'],y=x=>b+1.12-.09*Math.sin(((x+.6)%1.1+1.1)%1.1/1.1*Math.PI),F=new THREE.Shape();F.moveTo(-.055,0);F.lineTo(.055,0);F.lineTo(0,-.13);F.closePath();const fg=new THREE.ShapeGeometry(F);
+  for(let i=0;i<30;i++){const x=-.75+i*.128;const m=mesh(fg.clone(),new THREE.MeshStandardMaterial({color:C[i%5],roughness:.9,side:THREE.DoubleSide}),x,y(x),-.78,g);m.castShadow=false}bake(g)}
 // 묶음을 끝냈을 때 고양이 앞에 놓이는 디저트
 function dessert(k){const b=STAGES[0].base,g=new THREE.Group();for(const o of[...world.children])if(o.userData.food0)world.remove(o);g.position.set(.94,b,-.08);g.userData={live:true,food0:1};
-  if(k!==5)doily(g,0,0,0,.17);if(k===0)cupcake(g,0,0,0,'#f8a5b5',1.75);else if(k===1)bigCake(g,0,0,0,.5);else if(k===2)jellyCastle(g,0,0,0,.48);else if(k===3)donutTower(g,0,0,0,.44);else if(k===4)steakPlate(g,0,0,0,.42);else BEACH.feast(g);
+  if(k!==5)doily(g,0,0,0,.17);treat(k,g,0,0,0,1);
   bake(g);world.add(g);R.shadowMap.needsUpdate=true}
 function build(){
   if(!ready)return;if(world){scene.remove(world,deco);free(world)}cart=null;surf=[];BEACH.reset();world=new THREE.Group();scene.add(world);tags=[];if(bub)bub.visible=false;foods=[];puff=[];const H0=mode==='home';
@@ -1803,6 +1837,7 @@ function build(){
   pk===5?BEACH.bake(world):bake(world);dull(world);R.shadowMap.needsUpdate=true;
   trail=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:'#e8566b',size:.02,transparent:true,opacity:.85}));trail.frustumCulled=false;trail.visible=false;world.add(trail);
   marks=new THREE.Group();world.add(marks);
+  if(H0&&WIDE()&&scr!=='pack')sides(pk,b);world.userData.wide=WIDE();
   aim.visible=!H0;aidLine.visible=false;ball.position.set(0,0,0);H0?homeCam(true):home();wake();
 }
 let near=false;
